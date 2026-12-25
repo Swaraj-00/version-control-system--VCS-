@@ -1,6 +1,6 @@
 const fs = require("fs").promises;
 const path = require("path");
-const { s3, S3_BUCKET } = require("../config/aws-config");
+const { supabase, BUCKET } = require("../config/supabase-config");
 
 async function pushRepo() {
   const repoPath = path.resolve(process.cwd(), ".apnaGit");
@@ -15,19 +15,18 @@ async function pushRepo() {
       for (const file of files) {
         const filePath = path.join(commitPath, file);
         const fileContent = await fs.readFile(filePath);
-        const params = {
-          Bucket: S3_BUCKET,
-          Key: `commits/${commitDir}/${file}`,
-          Body: fileContent,
-        };
 
-        await s3.upload(params).promise();
+        const { error } = await supabase.storage
+          .from(BUCKET)
+          .upload(`commits/${commitDir}/${file}`, fileContent, { upsert: true });
+
+        if (error) throw error;
       }
     }
 
-    console.log("All commits pushed to S3.");
+    console.log("All commits pushed to Supabase.");
   } catch (err) {
-    console.error("Error pushing to S3 : ", err);
+    console.error("Error pushing to Supabase : ", err);
   }
 }
 

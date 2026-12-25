@@ -1,40 +1,38 @@
 const fs = require("fs").promises;
 const path = require("path");
-const { s3, S3_BUCKET } = require("../config/aws-config");
+const { supabase, BUCKET } = require("../config/supabase-config");
 
 async function pullRepo() {
   const repoPath = path.resolve(process.cwd(), ".apnaGit");
   const commitsPath = path.join(repoPath, "commits");
 
   try {
-    const data = await s3
-      .listObjectsV2({
-        Bucket: S3_BUCKET,
-        Prefix: "commits/",
-      })
-      .promise();
+    const storage = supabase.storage.from(BUCKET);
 
-    const objects = data.Contents;
+    const { data: folders, error } = await storage.list("commits");
+    if (error) throw error;
 
-    for (const object of objects) {
-      const key = object.Key;
-      const commitDir = path.join(
-        commitsPath,
-        path.dirname(key).split("/").pop()
-      );
-
+    for (const folder of folders) {
+      const commitDir = path.join(commitsPath, folder.name);
       await fs.mkdir(commitDir, { recursive: true });
 
-      const params = {
-        Bucket: S3_BUCKET,
-        Key: key,
-      };
+      const { data: files, error: listError } = await storage.list(
+        `commits/${folder.name}`
+      );
+      if (listError) throw listError;
 
-      const fileContent = await s3.getObject(params).promise();
-      await fs.writeFile(path.join(repoPath, key), fileContent.Body);
+      for (const file of files) {
+        const { data, error: downloadError } = await storage.download(
+          `commits/${folder.name}/${file.name}`
+        );
+        if (downloadError) throw downloadError;
 
-      console.log("All commits pulled from S3.");
+        const buffer = Buffer.from(await data.arrayBuffer());
+        await fs.writeFile(path.join(commitDir, file.name), buffer);
+      }
     }
+
+    console.log("All commits pulled from Supabase.");
   } catch (err) {
     console.error("Unable to pull : ", err);
   }
