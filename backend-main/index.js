@@ -16,6 +16,7 @@ const { commitRepo } = require("./controllers/commit");
 const { pushRepo } = require("./controllers/push");
 const { pullRepo } = require("./controllers/pull");
 const { revertRepo } = require("./controllers/revert");
+require("dns").setServers(["8.8.8.8", "1.1.1.1"]);
 
 dotenv.config();
 
