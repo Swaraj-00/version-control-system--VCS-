@@ -46,7 +46,7 @@ async function signup(req, res) {
     const result = await usersCollection.insertOne(newUser);
 
     const token = jwt.sign(
-      { id: result.insertId },
+      { id: result.insertedId },
       process.env.JWT_SECRET_KEY,
       { expiresIn: "1h" }
     );
@@ -107,7 +107,7 @@ async function getUserProfile(req, res) {
     const usersCollection = db.collection("users");
 
     const user = await usersCollection.findOne({
-      _id: new ObjectId(currentID),
+      _id: new ObjectId(currentID), //we've currentId but its string , so we create new currentId in format of object id and then find
     });
 
     if (!user) {

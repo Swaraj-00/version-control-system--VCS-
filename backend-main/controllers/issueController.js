@@ -5,7 +5,7 @@ const Issue = require("../models/issueModel");
 
 async function createIssue(req, res) {
   const { title, description } = req.body;
-  const { id } = req.params;
+  const { id } = req.params; //of repo
 
   try {
     const issue = new Issue({
