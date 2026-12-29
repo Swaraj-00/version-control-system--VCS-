@@ -1,8 +1,11 @@
 nav {
   display: flex;
   justify-content: space-between;
-  padding-bottom: 10px;
+  align-items: center;
+  padding: 8px 32px 15px;
   border-bottom: 2px solid white;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 nav img {
@@ -19,12 +22,23 @@ nav h3 {
 }
 
 nav p {
-  margin-left: 50px;
+  margin-left: 35px;
   font-weight: bold;
   color: white;
+  cursor: pointer;
 }
 
 nav h3:hover,
 nav p:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  nav {
+    padding: 8px 16px 12px;
+  }
+
+  nav p {
+    margin-left: 15px;
+  }
 }

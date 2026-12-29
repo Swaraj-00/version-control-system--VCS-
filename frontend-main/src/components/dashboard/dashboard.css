@@ -3,3 +3,97 @@
   width: 1080px;
   justify-content: space-between;
 }
+
+body:has(nav) {
+  background: #0d1117;
+  color: #e6edf3;
+}
+
+#root:has(nav) {
+  width: 100%;
+  align-self: stretch;
+}
+
+/* Dashboard */
+#dashboard {
+  display: grid;
+  grid-template-columns: 220px 1fr 200px;
+  gap: 32px;
+  width: auto;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-top: 24px;
+}
+
+#dashboard h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+#dashboard h3 {
+  margin-top: 0;
+  font-size: 14px;
+  color: #8b949e;
+}
+
+#dashboard aside > div,
+#dashboard main > div:not(#search) {
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+#dashboard h4 {
+  margin: 0;
+  font-size: 15px;
+  color: #58a6ff;
+}
+
+#dashboard h4 + h4 {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #8b949e;
+}
+
+#dashboard ul {
+  padding-left: 16px;
+  font-size: 14px;
+}
+
+#search input,
+nav + form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  background: #0d1117;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+}
+
+/* Create repository */
+nav + form {
+  max-width: 440px;
+  margin: 40px auto;
+  text-align: left;
+}
+
+nav + form h2 {
+  font-size: 20px;
+}
+
+nav + form button {
+  background: #238636;
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+@media (max-width: 750px) {
+  #dashboard {
+    grid-template-columns: 1fr;
+  }
+}

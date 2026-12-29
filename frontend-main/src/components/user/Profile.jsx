@@ -50,7 +50,7 @@ const Profile = () => {
           Overview
         </UnderlineNav.Item>
 
-        <UnderlineNav.Item
+        {/* <UnderlineNav.Item
           onClick={() => navigate("/repo")}
           icon={RepoIcon}
           sx={{
@@ -63,7 +63,7 @@ const Profile = () => {
           }}
         >
           Starred Repositories
-        </UnderlineNav.Item>
+        </UnderlineNav.Item> */}
       </UnderlineNav>
 
       <button
@@ -82,22 +82,22 @@ const Profile = () => {
 
       <div className="profile-page-wrapper">
         <div className="user-profile-section">
-          <div className="profile-image"></div>
+          <div className="profile-image"><img src="/pfp.jpeg" alt="Default profile" /></div>
 
           <div className="name">
             <h3>{userDetails.username}</h3>
           </div>
 
-          <button className="follow-btn">Follow</button>
+          {/* <button className="follow-btn">Follow</button> */}
 
           <div className="follower">
-            <p>10 Follower</p>
-            <p>3 Following</p>
+            {/* <p>10 Follower</p>
+            <p>3 Following</p> */}
           </div>
         </div>
 
         <div className="heat-map-section">
-          <HeatMapProfile />
+          {/* <HeatMapProfile /> */}
         </div>
       </div>
     </>
