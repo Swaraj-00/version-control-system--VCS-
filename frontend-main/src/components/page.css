@@ -1,0 +1,31 @@
+#root:has(.page), #root:has(nav) { width: 100%; align-self: stretch; }
+body:has(nav) { background: #0d1117; color: #e6edf3; }
+
+nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid #30363d; }
+nav a, nav a:hover, nav div { display: flex; align-items: center; gap: 20px; color: #e6edf3; }
+nav img { height: 32px; }
+nav h3, nav p { margin: 0; font-size: 15px; }
+nav a:hover p { color: #58a6ff; }
+
+.page { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
+.page h2 { margin-top: 0; font-size: 20px; }
+.page h3 { margin-top: 0; font-size: 14px; color: #8b949e; }
+.page input { box-sizing: border-box; width: 100%; padding: 10px 12px; margin-bottom: 16px; background: #0d1117; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; }
+.page button { background: #21262d; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; padding: 8px 16px; font-size: 14px; }
+.page button.primary { background: #238636; border-color: #238636; }
+
+.card { border: 1px solid #30363d; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+.card h4 { margin: 0; color: #58a6ff; }
+.card p { margin: 4px 0 0; font-size: 14px; color: #8b949e; }
+
+.dashboard { display: grid; grid-template-columns: 220px 1fr 200px; gap: 32px; }
+.dashboard ul { padding-left: 16px; font-size: 14px; }
+
+.narrow { max-width: 440px; }
+.profile { max-width: 320px; text-align: center; }
+.avatar { width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 50%; background: #30363d; }
+.profile button { width: 100%; margin-top: 12px; }
+
+@media (max-width: 750px) {
+  .dashboard { grid-template-columns: 1fr; }
+}
