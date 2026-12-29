@@ -25,7 +25,7 @@ const Dashboard = () => {
 
     const fetchSuggestedRepositories = async () => {
       try {
-        const response = await fetch(`http://localhost:3002/repo/all`);
+        const response = await fetch(`${import.meta.env.VITE_API_URL}`);
         const data = await response.json();
         setSuggestedRepositories(data);
         console.log(suggestedRepositories);
